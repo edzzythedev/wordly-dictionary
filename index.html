@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly - Interactive Dictionary</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container">
+            <h1>📚 Wordly Dictionary</h1>
+            <p>Your interactive language learning companion</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="search-section">
+            <form id="searchForm" class="search-form" role="search">
+                <label for="wordInput" class="visually-hidden">Search for a word</label>
+                <input 
+                    type="text" 
+                    id="wordInput" 
+                    class="search-input" 
+                    placeholder="Enter a word..."
+                    aria-label="Enter a word to look up"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="search-btn" aria-label="Search word">
+                    <span>🔍</span> Search
+                </button>
+            </form>
+        </section>
+
+        <section id="resultsSection" class="results-section" aria-live="polite">
+            <div id="loadingIndicator" class="loading hidden" aria-hidden="true">
+                <div class="spinner"></div>
+                <p>Searching...</p>
+            </div>
+            
+            <div id="errorMessage" class="error-message hidden" role="alert" aria-hidden="true"></div>
+            
+            <div id="wordResults" class="word-results"></div>
+        </section>
+
+        <section id="savedWords" class="saved-words-section">
+            <h2>📖 Saved Words</h2>
+            <div id="savedWordsList" class="saved-words-list"></div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Powered by <a href="https://dictionaryapi.dev/" target="_blank">Free Dictionary API</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
